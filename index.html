@@ -5,15 +5,16 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Werrwerk (Верверк), студия сайтов</title>
 <meta name="description" content="Студия Werrwerk (Верверк) делает сайты любой сложности: дизайн, программирование, всё под ключ и недорого. Девять живых примеров для кафе, салонов, магазинов и гостиниц.">
-<link rel="canonical" href="https://sayty.pages.dev/">
+<link rel="canonical" href="https://werrwerk.pages.dev/">
 <link rel="icon" href="znak.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="ikonka.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Werrwerk">
 <meta property="og:title" content="Werrwerk (Верверк), студия сайтов">
 <meta property="og:description" content="Делаем сайты любой сложности. Недорого.">
-<meta property="og:url" content="https://sayty.pages.dev/">
-<meta property="og:image" content="https://sayty.pages.dev/foto/glavnaya-les.jpg">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Werrwerk", "alternateName": ["Верверк", "Студия Werrwerk"], "url": "https://sayty.pages.dev/", "logo": "https://sayty.pages.dev/znak.svg", "description": "Студия Werrwerk (Верверк) делает сайты любой сложности: дизайн, программирование, всё под ключ и недорого. Девять живых примеров для кафе, салонов, магазинов и гостиниц.", "sameAs": ["https://t.me/SoriWerr"]}</script>
+<meta property="og:url" content="https://werrwerk.pages.dev/">
+<meta property="og:image" content="https://werrwerk.pages.dev/foto/glavnaya-les.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Werrwerk", "alternateName": ["Верверк", "Студия Werrwerk"], "url": "https://werrwerk.pages.dev/", "logo": "https://werrwerk.pages.dev/logotip.png", "description": "Студия Werrwerk (Верверк) делает сайты любой сложности: дизайн, программирование, всё под ключ и недорого. Девять живых примеров для кафе, салонов, магазинов и гостиниц.", "sameAs": ["https://t.me/SoriWerr"]}</script>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alice&family=Wix+Madefor+Text:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -40,7 +41,8 @@ h2{font-size:clamp(46px,6vw,108px)}
 .pic::after{content:"";position:absolute;inset:auto 0 0;height:26%;background:linear-gradient(#123f8600,var(--bg) 94%)}
 .hero::after{content:"";position:absolute;inset:auto 0 -2px;height:5px;background:var(--bg)}
 .top{display:flex;justify-content:space-between;align-items:center;padding-block:20px}
-.top b{font:400 30px/1 var(--head)}
+.top b{font:400 30px/1 var(--head);display:flex;align-items:center;gap:14px}
+.top b img{width:52px;height:52px}
 .top nav{display:flex;gap:34px}
 .top a{text-decoration:none;padding:10px 0}
 .top a:hover{text-decoration:underline;text-underline-offset:6px}
@@ -74,6 +76,7 @@ h1{font-size:clamp(58px,9vw,170px);line-height:.95}
 .end p{font-size:20px;max-width:24em;margin:26px 0 32px}
 .end p+p{margin-top:-14px}
 .foot{padding-block:30px 44px;font-size:15px;color:var(--soft);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 40px}
+.foot .logo{flex:0 0 auto;width:200px;height:200px;margin:0 calc(100% - 200px) 26px 0}
 
 @media(max-width:800px),(max-aspect-ratio:1/1){
   .hero{max-height:1200px}
@@ -85,7 +88,7 @@ h1{font-size:clamp(58px,9vw,170px);line-height:.95}
 }
 @media(max-width:800px){
   body{font-size:17px}
-  .top b{font-size:26px}.top a[href="#works"]{display:none}
+  .top b{font-size:26px;gap:11px}.top b img{width:44px;height:44px}.top a[href="#works"]{display:none}
   .say p,.works>.text p,.end p{font-size:18px}
   .hero{height:68svh;min-height:530px}.works{margin-top:-4svh}
   .list{grid-template-columns:minmax(0,1fr);gap:74px}
@@ -104,7 +107,7 @@ h1{font-size:clamp(58px,9vw,170px);line-height:.95}
 <section class="hero">
   <div class="pic"><img src="foto/glavnaya-les.jpg" alt="Ели в снегу синим зимним вечером" fetchpriority="high"></div>
   <div class="text pad">
-    <div class="top"><b>Werrwerk</b><nav><a href="#works">Примеры</a><a data-tg href="#">Написать</a></nav></div>
+    <div class="top"><b><img src="znak.svg" alt="" width="52" height="52">Werrwerk</b><nav><a href="#works">Примеры</a><a data-tg href="#">Написать</a></nav></div>
     <div class="say">
       <h1>Сайт для твоего дела</h1>
       <p>Делаем сайты любой сложности для кафе, салонов, магазинов и&nbsp;гостиниц. Недорого.</p>
@@ -122,7 +125,7 @@ h1{font-size:clamp(58px,9vw,170px);line-height:.95}
   <div class="text"><h2>Сайты любой сложности</h2><p>Дизайн, программирование и&nbsp;всё остальное сделаем сами, с&nbsp;нуля и&nbsp;под&nbsp;тебя. Недорого.</p><p>Пиши мне в&nbsp;Телеграм, всё обсудим.</p><a class="go" data-tg href="#">Написать в&nbsp;Телеграм</a></div>
   <figure><img src="foto/glavnaya-domiki.jpg" alt="Домики в снегу с тёплыми окнами" loading="lazy"></figure>
 </section>
-<footer class="foot text pad"><span>Werrwerk, по-русски Верверк. Студия сайтов</span><span>Телеграм: <a data-tg href="#">@SoriWerr</a></span><span>Фото: <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a></span></footer>
+<footer class="foot text pad"><img class="logo" src="logotip.png" alt="Логотип Werrwerk: месяц над зимним лесом" width="200" height="200" loading="lazy"><span>Werrwerk, по-русски Верверк. Студия сайтов</span><span>Телеграм: <a data-tg href="#">@SoriWerr</a></span><span>Фото: <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a></span></footer>
 
 <script>
 {
