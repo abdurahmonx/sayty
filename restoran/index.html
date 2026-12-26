@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ресторан Очаг</title>
+<meta name="description" content="Ресторан «Очаг». Мясо, рыба, хлеб и десерты из дровяной печи. Посмотри зал и выбери, где сядешь.">
+<link rel="preconnect" href="https://images.unsplash.com" crossorigin>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500&family=Forum&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b0f11;--text:#f6e8d6;--soft:#bfae9b;--line:#f6e8d62e;--fire:#ff9a4d;--head:"Forum",Georgia,serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--text);font:21px/1.5 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit}
+img{display:block}
+:focus-visible{outline:2px solid var(--fire);outline-offset:4px}
+.pad{padding-inline:max(4.5vw,20px)}
+h1,h2,h3{font-family:var(--head);font-weight:400;margin:0;line-height:1}
+h2{font-size:clamp(42px,6vw,104px)}
+.go{background:var(--fire);color:#1c0d04;border:0;border-radius:40px;padding:10px 34px 12px;min-height:60px;font-weight:500;font-size:22px;transition:background .2s}
+.go:hover{background:var(--text)}
+
+/* первый экран */
+.hero{position:relative;height:100svh;min-height:600px;max-height:1300px;overflow:hidden}
+.oven{position:absolute;inset:0 0 0 14%;-webkit-mask:linear-gradient(90deg,#0000,#000 34%),linear-gradient(0deg,#0000,#000 16%);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,#0000,#000 34%),linear-gradient(0deg,#0000,#000 16%);mask-composite:intersect}
+.oven>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+.top,.say{position:relative;z-index:1}
+.top{display:flex;justify-content:space-between;align-items:center;padding-block:20px}
+.top b{font:400 38px/1 var(--head)}
+.top nav{display:flex;gap:36px}
+.top a,.top button{background:none;border:0;padding:10px 0;text-decoration:none;text-shadow:0 0 12px #000}
+.top a:hover,.top button:hover{color:var(--fire)}
+.say{position:absolute;left:0;bottom:clamp(40px,9vh,110px)}
+h1{font-size:clamp(68px,10.2vw,190px);line-height:.86;text-shadow:0 0 50px #0b0f11cc}
+.say p{max-width:21em;margin:30px 0 32px;font-size:23px;line-height:1.4;text-shadow:0 0 14px #0b0f11}
+
+/* слово от хозяев */
+.word{display:grid;grid-template-columns:1.05fr 1fr;gap:6vw;align-items:end;padding-top:clamp(80px,10vw,180px)}
+.word p{font:400 clamp(30px,3.15vw,56px)/1.2 var(--head);margin:0}
+.word p+p{margin-top:.8em}
+.word .now{font:21px/1.5 "Alegreya Sans",sans-serif;color:var(--fire);max-width:24em}
+.word img{width:calc(100% + 4.5vw);aspect-ratio:3/2;object-fit:cover}
+
+/* блюда */
+.food{padding-top:clamp(80px,10vw,180px)}
+.dish{position:relative;overflow:hidden;margin:0}
+.dish img{width:100%;height:100%;object-fit:cover}
+.dish figcaption{position:absolute;max-width:21em}
+.dish h3{font-size:clamp(38px,4.6vw,84px)}
+.dish p{margin:14px 0 0;line-height:1.35}
+.dish b{font:400 30px/1 var(--head);color:var(--fire);display:block;margin-top:16px}
+.lamb{height:min(66vw,1100px)}
+.lamb img{object-position:50% 70%}
+.lamb figcaption{left:4.5vw;top:5vw}
+.pair{display:grid;grid-template-columns:42fr 58fr;margin-top:12px;gap:12px}
+.fish{min-height:53vw}.fish img{position:absolute;inset:0}
+.fish figcaption{left:4.5vw;top:4vw}
+.ribs{align-self:end;display:flex;flex-direction:column;overflow:visible;height:100%}
+.ribs figcaption{position:static;padding:4vw 4.5vw 3vw 3vw;margin-top:auto}
+.ribs img{height:auto;aspect-ratio:3/2}
+
+/* всё меню */
+.menu{display:grid;grid-template-columns:1fr 38vw;gap:7vw;align-items:center;padding-left:max(4.5vw,20px);margin-top:clamp(80px,9vw,160px)}
+.menu h2{margin-bottom:.5em}
+.menu dl{margin:0;display:grid;grid-template-columns:1fr auto;gap:0}
+.menu dt,.menu dd{margin:0;padding:13px 0 15px;border-bottom:1px solid var(--line)}
+.menu dt{font:400 clamp(25px,2vw,34px)/1.15 var(--head)}
+.menu dt small{display:block;font:19px/1.35 "Alegreya Sans",sans-serif;color:var(--soft);margin-top:5px}
+.menu dd{padding-left:30px;text-align:right;font:400 clamp(25px,2vw,34px)/1.15 var(--head);color:var(--fire);white-space:nowrap}
+.sweet{height:min(57vw,1050px)}
+.sweet img{object-position:50% 60%}
+
+/* где сядешь */
+.hall{padding-top:clamp(90px,11vw,190px)}
+.hall h2{margin-bottom:.5em}
+#seats{display:flex;gap:6px;height:min(74vh,54vw);min-height:460px}
+#seats button{position:relative;flex:1 1 0;padding:0;border:0;background:none;overflow:hidden;transition:flex-grow .7s cubic-bezier(.3,.7,.1,1)}
+#seats .on{flex-grow:4.4}
+#seats img{position:absolute;top:0;left:50%;transform:translateX(-50%);height:100%;width:max(100%,62vw);max-width:none;object-fit:cover;filter:brightness(.55) saturate(.8);transition:filter .5s}
+#seats .on img,#seats button:hover img{filter:none}
+#seats span{position:absolute;left:0;right:0;bottom:0;padding:90px 0 22px clamp(12px,1.5vw,24px);text-align:left;background:linear-gradient(0deg,#0b0f11e6,#0b0f1100)}
+#seats b{font:400 clamp(23px,2.5vw,44px)/1 var(--head);white-space:nowrap}
+#seats small{display:block;font-size:20px;line-height:1.35;max-width:26em;margin-top:10px}
+#seats button:not(.on) small{display:none}
+
+/* бронь одной фразой */
+.book{padding-block:clamp(50px,6vw,110px) clamp(80px,8vw,140px)}
+.phrase{font:400 clamp(36px,4.9vw,90px)/1.3 var(--head);margin:0}
+.phrase select{appearance:none;field-sizing:content;max-width:100%;background:none;border:0;border-bottom:2px solid var(--fire);border-radius:0;color:var(--fire);font:inherit;line-height:1.1;padding:0 .04em;cursor:pointer}
+.phrase select:hover{color:var(--text)}
+option{background:#171c1f;color:var(--text);font:20px "Alegreya Sans",sans-serif}
+.who{display:grid;grid-template-columns:1fr 1fr auto;gap:36px;align-items:end;margin-top:clamp(34px,3.6vw,64px)}
+.who label{color:var(--soft);font-size:19px}
+.who input{display:block;width:100%;height:54px;border:0;border-bottom:1px solid var(--soft);border-radius:0;background:none;color:var(--text);font-size:25px;padding:0}
+.who input:focus-visible{outline:0;border-color:var(--fire);box-shadow:0 1px var(--fire)}
+#done{margin:24px 0 0;color:var(--fire)}#done:empty{display:none}
+.foot{display:flex;flex-wrap:wrap;gap:24px 7vw;justify-content:space-between;align-items:end;padding-block:0 46px}
+.foot p{margin:0}
+.foot small{font-size:17px;color:var(--soft);max-width:25em}
+
+/* чат выезжает справа */
+#talk{border:0;padding:0;margin:0 0 0 auto;width:min(440px,100%);max-width:none;height:100dvh;max-height:none;background:#171c1f;color:var(--text)}
+#talk::backdrop{background:#05080999}
+#talk[open]{animation:in .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes in{from{transform:translateX(100%)}}
+.in{height:100%;display:flex;flex-direction:column;padding:20px 24px 24px}
+.in header{display:flex;justify-content:space-between;align-items:center;font:400 34px/1 var(--head)}
+.in header button{background:none;border:0;font:36px/1 "Alegreya Sans",sans-serif;width:48px;height:48px;margin-right:-12px}
+#log{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:14px;padding:22px 0}
+#log p{margin:0;max-width:88%;line-height:1.4;white-space:pre-wrap;overflow-wrap:anywhere}
+#log .me{align-self:flex-end;text-align:right;color:var(--fire)}
+#log .sys{font-size:18px;color:var(--soft)}
+#form{display:grid;gap:14px}
+#msg{height:52px;border:0;border-bottom:1px solid var(--soft);border-radius:0;background:none;padding:0}
+#msg::placeholder{color:var(--soft)}
+
+@media(max-width:800px),(max-aspect-ratio:1/1){
+  .oven{inset:0 0 auto 0;height:62%;-webkit-mask:linear-gradient(0deg,#0000,#000 34%);mask:linear-gradient(0deg,#0000,#000 34%)}
+  h1{font-size:clamp(70px,18.5vw,170px)}
+  .say{bottom:clamp(28px,5vh,70px)}.say p{margin:22px 0 24px}
+}
+@media(max-width:800px){
+  body{font-size:20px}
+  .top{padding-block:12px}.top b{font-size:32px}.top a{display:none}
+  .say p{font-size:21px}
+  .word,.menu,.pair{grid-template-columns:minmax(0,1fr)}
+  .word{gap:44px}.word img{width:calc(100% + 40px);margin-inline:-20px}
+  .lamb,.fish{height:auto;min-height:0}.fish img{position:static}
+  .dish figcaption,.lamb figcaption,.ribs figcaption,.fish figcaption{position:static;padding:22px 20px 46px;margin:0}
+  .lamb img{aspect-ratio:1/1}.fish img{aspect-ratio:4/5}
+  .ribs{flex-direction:column-reverse;height:auto}
+  .pair{gap:0;margin:0}
+  .menu{padding-inline:20px;gap:44px;margin-top:40px}
+  .sweet{height:115vw;margin-inline:-20px}
+  #seats{flex-direction:column;height:640px}
+  #seats .on{flex-grow:4.4}
+  #seats img{width:100%}
+  #seats span{padding:50px 20px 18px}
+  .phrase{font-size:clamp(36px,10.6vw,60px)}
+  .who{grid-template-columns:minmax(0,1fr);gap:22px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="oven">
+    <img src="https://images.unsplash.com/photo-1706011465964-7a226eea129a?auto=format&fit=crop&w=2400&q=84" alt="Дрова горят в кирпичной печи" fetchpriority="high">
+  </div>
+  <div class="top pad"><b>Очаг</b><nav><a href="#menu">Меню</a><a href="#hall">Зал и столики</a><button data-talk>Написать нам</button></nav></div>
+  <div class="say pad">
+    <h1>Ужин<br>у огня</h1>
+    <p>Ресторан с дровяной печью. Мясо, рыбу, хлеб и даже десерты готовим на живом огне.</p>
+    <button class="go" id="start">Выбрать столик</button>
+  </div>
+</section>
+
+<section class="word pad">
+  <div>
+    <p>Каждый день в три часа мы кладём в печь берёзу и дуб. К пяти жар ровный, и можно открывать двери.</p>
+    <p>Плиты у нас нет. Повар слушает, как трещат дрова, и по звуку знает, когда ставить мясо.</p>
+    <p class="now" id="now"></p>
+  </div>
+  <img src="https://images.unsplash.com/photo-1798110602280-18aa1906e124?auto=format&fit=crop&w=1500&q=80" alt="Повар готовит на открытом огне" loading="lazy">
+</section>
+
+<section class="food">
+  <figure class="dish lamb">
+    <img src="https://images.unsplash.com/photo-1692197275441-40c874f40385?auto=format&fit=crop&w=2400&q=82" alt="Голень ягнёнка на чёрной тарелке" loading="lazy">
+    <figcaption><h3>Голень ягнёнка</h3><p>Ставим вечером, когда печь остывает, и достаём утром. Мясо снимается с кости вилкой.</p><b>2 400 ₽</b></figcaption>
+  </figure>
+  <div class="pair">
+    <figure class="dish fish">
+      <img src="https://images.unsplash.com/photo-1605185202667-c6babf0a0490?auto=format&fit=crop&w=1300&q=82" alt="Рыба целиком на тёмной тарелке" loading="lazy">
+      <figcaption><h3>Рыба целиком</h3><p>Двенадцать минут над углями и крупная соль.</p><b>1 900 ₽</b></figcaption>
+    </figure>
+    <figure class="dish ribs">
+      <figcaption><h3>Рёбра с розмарином</h3><p>На двоих. Приносим прямо в форме, она ещё шипит.</p><b>3 200 ₽</b></figcaption>
+      <img src="https://images.unsplash.com/photo-1625604087024-7fb428fc4626?auto=format&fit=crop&w=1700&q=82" alt="Запечённые рёбра в железной форме" loading="lazy">
+    </figure>
+  </div>
+</section>
+
+<section class="menu" id="menu">
+  <div>
+    <h2>Меню</h2>
+    <dl>
+      <dt>Хлеб из печи<small>с копчёным маслом</small></dt><dd>350 ₽</dd>
+      <dt>Свёкла в золе<small>козий сыр, грецкий орех</small></dt><dd>720 ₽</dd>
+      <dt>Мозговая кость<small>петрушка, лимон, тосты</small></dt><dd>890 ₽</dd>
+      <dt>Капуста на углях<small>сливочный соус, икра</small></dt><dd>940 ₽</dd>
+      <dt>Стейк на дубовых дровах<small>300 граммов, соль и перец</small></dt><dd>3 600 ₽</dd>
+      <dt>Ягоды с шербетом<small>ягоды минуту держим у огня</small></dt><dd>780 ₽</dd>
+    </dl>
+  </div>
+  <div class="dish sweet"><img src="https://images.unsplash.com/photo-1780181612148-20a394ff0dff?auto=format&fit=crop&w=1300&q=82" alt="Ягодный десерт с шербетом" loading="lazy"></div>
+</section>
+
+<section class="hall" id="hall">
+  <h2 class="pad">Где сядешь?</h2>
+  <div id="seats"></div>
+  <form class="book pad" id="book">
+    <p class="phrase">Накройте стол <select id="seat" aria-label="Место"></select> <select id="many" aria-label="Сколько гостей"><option>на одного<option selected>на двоих<option>на троих<option>на четверых<option>на большую компанию</select> <select id="day" aria-label="День"></select> <select id="hour" aria-label="Время"></select></p>
+    <div class="who">
+      <label>Имя<input maxlength="40" autocomplete="given-name" required></label>
+      <label>Телефон<input type="tel" maxlength="20" autocomplete="tel" required></label>
+      <button class="go">Забронировать</button>
+    </div>
+    <p id="done" role="status"></p>
+  </form>
+</section>
+
+<footer class="foot pad">
+  <p>Печная улица, 5<br>каждый день с 17:00 до полуночи<br>+7 999 999-99-99</p>
+  <small>Демо-сайт. Ресторан, меню, цены, адрес и телефон придуманы. Фото: <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a></small>
+</footer>
+
+<dialog id="talk" aria-label="Чат с рестораном"><div class="in">
+  <header>Написать нам<button id="shut" aria-label="Закрыть чат">×</button></header>
+  <div id="log" aria-live="polite"><p>Добрый вечер! Поможем выбрать столик, расскажем про меню и учтём аллергию.</p></div>
+  <form id="form"><input id="msg" aria-label="Сообщение" placeholder="Сообщение" maxlength="1000"><button class="go">Отправить</button></form>
+</div></dialog>
+
+<script>
+{
+const $=s=>document.querySelector(s), U='https://images.unsplash.com/photo-';
+
+/* места */
+const seats=[
+ ['у печи','1695512937087-859dc39418bb','Видно, как готовят. Тепло даже в январе.','50% 55%'],
+ ['у окна','1767785445925-098583eeadea','За стеклом сад и фонарики.','50% 50%'],
+ ['в углу','1797677271219-ddfd6fe66eb3','Мягкий диван и лампа. Самое тихое место.','50% 50%'],
+ ['за баром','1657593091045-3927d4967afe','Книги до потолка и бармен, который помнит гостей.','40% 50%']];
+$('#seats').innerHTML=seats.map(([n,p,t,o],i)=>`<button data-i="${i}"><img src="${U+p}?auto=format&fit=crop&w=1500&q=80" alt="" loading="lazy" style="object-position:${o}"><span><b>${n[0].toUpperCase()+n.slice(1)}</b><small>${t}</small></span></button>`).join('');
+$('#seat').innerHTML=seats.map(([n],i)=>`<option value="${i}">${n}`).join('');
+const sit=i=>{document.querySelectorAll('#seats button').forEach((b,k)=>{b.classList.toggle('on',k===i);b.setAttribute('aria-pressed',k===i)});$('#seat').value=i;$('#done').textContent=''};
+sit(0);
+$('#seats').onclick=e=>{const b=e.target.closest('button');if(b)sit(+b.dataset.i)};
+$('#seat').onchange=e=>sit(+e.target.value);
+
+/* день и время: на сегодня только то, что ещё впереди */
+const all=[];for(let h=17;h<=22;h++)all.push(h*60,h*60+30);
+const mins=()=>{const d=new Date();return d.getHours()*60+d.getMinutes()};
+const names=['в воскресенье','в понедельник','во вторник','в среду','в четверг','в пятницу','в субботу'];
+const first=all.some(m=>m>mins()+30)?0:1;
+$('#day').innerHTML=Array.from({length:7},(_,k)=>{k+=first;const d=new Date();d.setDate(d.getDate()+k);return `<option value="${k}">${k===0?'сегодня':k===1?'завтра':names[d.getDay()]}`}).join('');
+function hours(){
+  const was=$('#hour').value||'19:00',ok=all.filter(m=>+$('#day').value||m>mins()+30).map(m=>`${m/60|0}:${m%60?'30':'00'}`);
+  $('#hour').innerHTML=ok.map(t=>`<option value="${t}">в ${t}`).join('');
+  $('#hour').value=ok.includes(was)?was:ok[0];
+}
+hours();$('#day').onchange=hours;
+$('#book').oninput=()=>$('#done').textContent='';
+$('#book').onsubmit=e=>{e.preventDefault();$('#done').textContent='Это демо: бронь пока никуда не отправляется.'};
+$('#start').onclick=()=>$('#hall').scrollIntoView();
+
+/* что сейчас с печью: по часам гостя */
+function now(){
+  const m=mins(),t=`${m/60|0}:${String(m%60).padStart(2,'0')}`;
+  $('#now').textContent=`Сейчас ${t}. `+(m<600?'Печь остывает, внутри томится ягнёнок.':m<900?'Печь отдыхает, дрова сохнут у стены.':m<1020?'Печь разгорается, скоро откроемся.':m<1380?'Печь горячая, мы вас ждём.':'Догорают последние поленья.');
+}
+now();setInterval(now,20000);
+
+/* чат: пока без сервера */
+const say=(t,c)=>{const p=document.createElement('p');p.textContent=t;p.className=c;$('#log').append(p);$('#log').scrollTop=1e6};
+document.querySelectorAll('[data-talk]').forEach(b=>b.onclick=()=>{$('#talk').showModal();$('#msg').focus()});
+$('#shut').onclick=()=>$('#talk').close();
+$('#talk').onclick=e=>{if(e.target===e.currentTarget)e.currentTarget.close()};
+let told=false;
+$('#form').onsubmit=e=>{e.preventDefault();const t=$('#msg').value.trim();if(!t)return;say(t,'me');$('#msg').value='';if(!told){told=true;say('Это демо: чат ещё не подключён, сообщение никуда не ушло.','sys')}};
+}
+</script>
+</body>
+</html>

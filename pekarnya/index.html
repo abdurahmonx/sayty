@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Пекарня Горбушка</title>
+<meta name="description" content="Хлеб на закваске из дровяной печи. Прайс, часы выпечки и заказ прямо на сайте.">
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bad+Script&family=Golos+Text:wght@400;500;600&family=Oi&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--night:#131416;--flour:#f3f2ee;--pen:#23439b;--ink:#1d1c1a;--crust:#c8662a;--cell:26px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--flour);color:var(--ink);font:17px/1.55 "Golos Text",system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit}
+button,textarea{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--crust);outline-offset:3px}
+.pad{padding-inline:max(5vw,18px)}
+.hand{font-family:"Bad Script",cursive}
+
+/* первый экран */
+.hero{position:relative;background:var(--night);color:#f6f1e7;min-height:min(100svh,920px);overflow:hidden;display:flex;flex-direction:column}
+.scene{position:absolute;right:0;bottom:0;width:80vw;aspect-ratio:1.537}
+.scene img{width:100%;height:100%;object-fit:cover;
+  -webkit-mask:linear-gradient(#0000,#000 22%),linear-gradient(90deg,#0000,#000 26%);-webkit-mask-composite:source-in;
+  mask:linear-gradient(#0000,#000 22%),linear-gradient(90deg,#0000,#000 26%);mask-composite:intersect}
+.scene canvas{position:absolute;left:14%;width:82%;bottom:42%;height:105%;pointer-events:none}
+.top{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:20px;padding-block:22px}
+.top b{font:400 23px/1 "Oi",serif}
+.top nav{display:flex;gap:26px}
+.top nav a{text-decoration:none;padding-block:10px}
+.top nav a:hover{text-decoration:underline;text-underline-offset:5px}
+.say{position:relative;z-index:2;margin-top:clamp(20px,9vh,100px);max-width:min(620px,90vw)}
+h1{font:400 clamp(42px,6.2vw,88px)/1.02 "Oi",serif;margin:0;white-space:nowrap}
+.say p{max-width:23em;margin:24px 0 28px;font-size:18px}
+.order{background:#f6f1e7;color:var(--ink);border:0;padding:15px 26px 16px;font-weight:600;border-radius:5px 9px 6px 11px;min-height:48px}
+.order:hover{background:#fff}
+.note{position:absolute;z-index:2;right:5vw;top:15%;font-size:20px;line-height:1.3;transform:rotate(-4deg);width:9em}
+.note svg{display:block;width:62px;margin:4px 0 0 -26px}
+
+/* прайс в тетради */
+.price{padding-block:clamp(56px,8vw,110px);display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:clamp(30px,5vw,80px);align-items:start}
+.sheet{position:relative;color:var(--pen);background:
+  linear-gradient(90deg,#0000 calc(100% - 79px),#d8646a 0 calc(100% - 77px),#0000 0),
+  linear-gradient(#b9cbe4 1px,#0000 1px) 0 0/var(--cell) var(--cell),
+  linear-gradient(90deg,#b9cbe4 1px,#0000 1px) 0 0/var(--cell) var(--cell),#fdfdfb;
+  padding:calc(var(--cell)*2) 96px calc(var(--cell)*2) var(--cell);transform:rotate(-.7deg);
+  box-shadow:0 1px 1px #0002,0 16px 34px -18px #0006;font:22px/var(--cell) "Bad Script",cursive}
+.sheet h2{font:inherit;font-size:34px;line-height:calc(var(--cell)*2);margin:0 0 var(--cell)}
+.row{display:grid;grid-template-columns:4.2em minmax(0,1fr) auto;gap:0 12px;height:calc(var(--cell)*2);align-items:end;width:100%;
+  background:none;border:0;color:inherit;font:inherit;text-align:left;padding:0;position:relative}
+.row i{font-style:normal;white-space:nowrap}
+.row:hover{color:#b3262e}
+.row.gone span{text-decoration:line-through;text-decoration-thickness:1.5px}
+.margin{position:absolute;right:4px;width:70px;color:#b3262e;font-size:17px;line-height:1.1;transform:rotate(-7deg);bottom:0;text-align:center}
+.sheet .foot{margin:var(--cell) 0 0;font-size:19px}
+.side h2,.how h2,.where h2{font:400 clamp(30px,3.4vw,46px)/1.1 "Oi",serif;margin:0 0 20px}
+.side p{margin:0 0 16px;max-width:32em}
+.print{background:#fff;padding:11px 11px 0;box-shadow:0 1px 2px #0003,0 14px 28px -16px #0007;position:relative;margin:0}
+.print::before{content:"";position:absolute;top:-13px;left:38%;width:92px;height:27px;background:#e6dcb0c9;transform:rotate(-3deg);clip-path:polygon(0 0,3% 12%,1% 28%,4% 44%,0 60%,3% 80%,1% 100%,100% 100%,97% 84%,100% 66%,96% 48%,99% 30%,97% 12%,100% 0)}
+.print img{width:100%;object-fit:cover}
+.print figcaption{font:19px/1.3 "Bad Script",cursive;padding:10px 4px 14px;color:#34322d}
+.side .print{transform:rotate(1.8deg);margin-top:36px}
+
+/* как печём */
+.how{background:#8f3d1b;color:#fff3e4;padding-block:clamp(56px,7vw,100px)}
+.steps{display:grid;grid-template-columns:1.25fr 1fr 1.1fr;gap:clamp(24px,4vw,60px);align-items:start;margin-top:44px}
+.steps>div:nth-child(2){margin-top:70px}.steps>div:nth-child(3){margin-top:22px}
+.steps .print{color:var(--ink)}
+.steps div:nth-child(1) .print{transform:rotate(-1.4deg)}
+.steps div:nth-child(2) .print{transform:rotate(1.1deg)}
+.steps div:nth-child(3) .print{transform:rotate(-.5deg)}
+.steps p{margin:22px 0 0}
+
+/* где мы */
+.where{padding-block:clamp(56px,7vw,100px);display:grid;grid-template-columns:1fr 1fr;gap:40px 6vw}
+.where dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:10px 26px}
+.where dt{color:#6a665d}.where dd{margin:0;font-weight:500}
+.where .order{background:var(--ink);color:#fff}
+footer{padding-block:22px;font-size:14px;color:#5e5a52;border-top:1px solid #cfccc3;display:flex;flex-wrap:wrap;gap:6px 28px}
+
+/* чат */
+.chat{position:fixed;z-index:9;right:18px;bottom:18px}
+#open{background:var(--crust);color:#fff;border:0;padding:14px 22px;min-height:50px;font-weight:600;border-radius:22px 22px 5px 22px;box-shadow:0 8px 22px -8px #000a;background:#b0521d}
+#box{position:absolute;right:0;bottom:0;width:min(370px,calc(100vw - 36px));background:#fff;color:var(--ink);border-radius:14px 14px 5px 14px;box-shadow:0 22px 60px -12px #0009;overflow:hidden}
+#box[hidden]{display:none}
+#box header{display:flex;justify-content:space-between;align-items:center;padding:8px 8px 8px 18px;background:var(--ink);color:#fff;font-weight:600}
+#shut{background:none;border:0;color:#fff;font-size:26px;line-height:1;width:44px;height:44px}
+#log{height:250px;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;font-size:16px;background:#f3f2ee}
+#log p{margin:0;padding:9px 13px;max-width:86%;border-radius:12px 12px 12px 3px;background:#fff;white-space:pre-wrap;overflow-wrap:anywhere}
+#log .me{align-self:flex-end;background:#f3cfae;border-radius:12px 12px 3px 12px}
+#log .sys{align-self:center;background:none;color:#5e5a52;font-size:14px;text-align:center}
+#form{display:flex;gap:8px;padding:10px}
+#msg{flex:1;resize:none;border:1px solid #bbb7ac;border-radius:8px;padding:10px 12px;font-size:16px;height:48px;color:inherit;background:#fff}
+#form button{border:0;background:#b0521d;color:#fff;border-radius:8px;padding:0 16px;font-weight:600;min-height:48px}
+
+@media(max-width:800px){
+  .hero{min-height:min(100svh,820px)}
+  .scene{width:138vw;right:-24vw}
+  .say{margin-top:14px}.say p{margin:16px 0 20px;font-size:17px}
+  .note{display:none}
+  .top nav a:not(:first-child){display:none}
+  .price,.where,.steps{grid-template-columns:minmax(0,1fr)}
+  .steps>div:nth-child(n){margin-top:0}
+  .sheet{margin-inline:-6px;padding-right:62px;padding-left:12px;font-size:19px;background-position:33px 0,0 0,0 0,0 0}
+  .sheet h2{font-size:28px}
+  .row{grid-template-columns:3.1em minmax(0,1fr) auto;gap:0 6px}
+  .margin{width:46px;font-size:14px;right:0}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="scene">
+    <img src="https://images.unsplash.com/photo-1714735655425-3ba510c2f8f7?auto=format&fit=crop&w=2000&q=80" alt="Разрезанный каравай с тёмной коркой на деревянной доске" fetchpriority="high">
+    <canvas id="steam" aria-hidden="true"></canvas>
+  </div>
+  <div class="top pad">
+    <b>Горбушка</b>
+    <nav><a href="#price">Прайс</a><a href="#how">Как печём</a><a href="#where">Где мы</a></nav>
+  </div>
+  <div class="say pad">
+    <h1>Донеси <br>до&nbsp;дома <br>целым</h1>
+    <p>Горбушку обычно съедают ещё по дороге. Печём с пяти утра, продаём, пока не кончится.</p>
+    <button class="order" data-ask="">Отложить буханку</button>
+  </div>
+  <div class="note hand">этот донести не смогли
+    <svg viewBox="0 0 62 50" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M55 3C50 24 34 38 8 41M20 31C15 35 11 38 7 41c5 1 10 3 14 6"/></svg>
+  </div>
+</section>
+
+<section class="price pad" id="price">
+  <div class="sheet">
+    <h2>Хлеб на сегодня</h2>
+    <div id="rows"></div>
+    <p class="foot">Нажми на хлеб, отложим до вечера.</p>
+  </div>
+  <div class="side">
+    <h2>К обеду полки пустые</h2>
+    <p>Печь одна, за раз входит сорок буханок. Поэтому в прайсе стоит время: приходи к нему, и хлеб будет ещё горячий.</p>
+    <p>Если к нужному часу не успеть, напиши в чат. Отложим и подпишем пакет.</p>
+    <figure class="print"><img style="aspect-ratio:1.35" loading="lazy" src="https://images.unsplash.com/photo-1521471109507-43d61bb345dd?auto=format&fit=crop&w=900&q=80" alt="Круглый хлеб в чугунном котелке, вид сверху"><figcaption>деревенский, прямо в чугунке</figcaption></figure>
+  </div>
+</section>
+
+<section class="how pad" id="how">
+  <h2>Сутки на одну буханку</h2>
+  <div class="steps">
+    <div><figure class="print"><img style="aspect-ratio:1.4" loading="lazy" src="https://images.unsplash.com/photo-1624323209995-b617d99ce390?auto=format&fit=crop&w=1000&q=80" alt="Половина хлеба с крупными порами на разрезе"><figcaption>дырки делает закваска</figcaption></figure><p>Днём кормим закваску и замешиваем тесто. Дрожжей из пачки в нём нет, поэтому поднимается оно медленно.</p></div>
+    <div><figure class="print"><img style="aspect-ratio:1" loading="lazy" src="https://images.unsplash.com/photo-1778472459221-0df20e520241?auto=format&fit=crop&w=900&q=80" alt="Круглый хлеб с надрезами в виде колоса"><figcaption>колосок режем бритвой</figcaption></figure><p>Ночь тесто стоит в холоде. Утром надрезаем каждую буханку от руки, двух одинаковых не бывает.</p></div>
+    <div><figure class="print"><img style="aspect-ratio:1.2" loading="lazy" src="https://images.unsplash.com/photo-1606178634968-108ce73796fc?auto=format&fit=crop&w=900&q=80" alt="Тёмный хлеб, присыпанный мукой"><figcaption>корка должна хрустеть</figcaption></figure><p>Сорок минут в печи. Стучим по донышку: звук гулкий, значит, готов.</p></div>
+  </div>
+</section>
+
+<section class="where pad" id="where">
+  <div><h2>Заходи, пока тёплый</h2><button class="order" data-ask="">Написать нам</button></div>
+  <dl><dt>Адрес</dt><dd>ул. Мельничная, 12, вход со двора</dd><dt>Открыто</dt><dd>каждый день с 7:00 до 20:00</dd><dt>Телефон</dt><dd>+7 999 999-99-99</dd></dl>
+</section>
+<footer class="pad"><span>Демо-сайт. Пекарня, адрес, цены и телефон придуманы.</span><span>Фото: <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a></span></footer>
+
+<div class="chat">
+  <button id="open">Написать пекарю</button>
+  <section id="box" role="dialog" aria-label="Чат с пекарней" hidden>
+    <header>Пекарня Горбушка<button id="shut" aria-label="Закрыть чат">×</button></header>
+    <div id="log" aria-live="polite"><p>Здравствуйте! Какой хлеб отложить и к какому часу?</p></div>
+    <form id="form"><textarea id="msg" aria-label="Сообщение" placeholder="Сообщение" maxlength="1000"></textarea><button>Отправить</button></form>
+  </section>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+
+/* прайс */
+const bread=[['7:00','Пшеничный на закваске',240,''],['7:00','Багет',130,''],['8:30','Ржаной с тмином',210,'берут первым'],['10:00','Деревенский, 1 кг',320,''],['11:30','Чёрный с семечками',260,'новый!'],['13:00','Чиабатта',170,'']];
+$('#rows').innerHTML=bread.map(([t,n,p,m])=>`<button class="row" data-ask="Отложите, пожалуйста: ${n}"><i>${t}</i><span>${n}</span><i>${p} ₽</i></button>`).join('');
+document.querySelectorAll('.row').forEach((r,i)=>{if(bread[i][3]){const s=document.createElement('em');s.className='margin';s.style.cssText='right:-'+(innerWidth>800?88:56)+'px;font-style:normal';s.textContent=bread[i][3];r.append(s)}});
+
+/* чат: пока без сервера */
+const say=(t,c)=>{const p=document.createElement('p');p.textContent=t;if(c)p.className=c;$('#log').append(p);$('#log').scrollTop=1e6};
+const show=t=>{$('#box').hidden=false;if(t)$('#msg').value=t;$('#msg').focus()};
+$('#open').onclick=()=>show();
+$('#shut').onclick=()=>{$('#box').hidden=true;$('#open').focus()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#box').hidden)$('#shut').click()});
+document.querySelectorAll('[data-ask]').forEach(b=>b.onclick=()=>show(b.dataset.ask));
+let told=false;
+$('#form').onsubmit=e=>{e.preventDefault();const t=$('#msg').value.trim();if(!t)return;say(t,'me');$('#msg').value='';if(!told){told=true;say('Это демо: чат ещё не подключён, сообщение никуда не ушло.','sys')}};
+$('#msg').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();$('#form').requestSubmit()}};
+
+/* пар: шум, который сам себя закручивает и уходит вверх */
+const cv=$('#steam'),gl=cv.getContext('webgl',{alpha:true,premultipliedAlpha:true});
+if(gl){
+const fs=`precision highp float;uniform vec2 r;uniform float t;
+float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*f*(f*(f*6.-15.)+10.);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+float fb(vec2 p){float a=.5,s=0.;for(int i=0;i<4;i++){s+=a*n(p);p=mat2(1.6,1.2,-1.2,1.6)*p+7.3;a*=.42;}return s;}
+void main(){
+ vec2 u=gl_FragCoord.xy/r;float y=u.y;
+ float x=(u.x-.5)*r.x/r.y;
+ x+=(n(vec2(y*2.2-t*.22,t*.07))-.5)*.34*y;
+ vec2 p=vec2(x*3.4/(.75+y*.7),y*1.9-t*.21);
+ vec2 q=vec2(fb(p+vec2(0.,-t*.05)),fb(p+vec2(5.2,1.3)));
+ float d=fb(p*1.1+q*1.05+vec2(0.,-t*.08));
+ float wisps=smoothstep(.36,.78,d);wisps*=.55+.9*smoothstep(.3,.7,n(p*.9+vec2(3.,-t*.06)));
+ float w=.27+.13*y;
+ float m=exp(-x*x/(w*w))*smoothstep(0.,.24,y)*pow(1.-y,1.35);
+ m*=smoothstep(0.,.12,u.x)*smoothstep(1.,.88,u.x);
+ float a=clamp(wisps*m*1.15,0.,.6);
+ gl_FragColor=vec4(vec3(1.,.965,.92)*a,a);}`;
+const sh=(k,s)=>{const o=gl.createShader(k);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(o));return o};
+const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,'attribute vec2 a;void main(){gl_Position=vec4(a,0,1);}'));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);gl.useProgram(pr);
+gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.bindAttribLocation(pr,0,'a');gl.vertexAttribPointer(gl.getAttribLocation(pr,'a'),2,gl.FLOAT,false,0,0);
+const ur=gl.getUniformLocation(pr,'r'),ut=gl.getUniformLocation(pr,'t');
+const draw=ms=>{gl.uniform2f(ur,cv.width,cv.height);gl.uniform1f(ut,ms/1000+20);gl.drawArrays(gl.TRIANGLES,0,3)};
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let on=false,id=0;
+const loop=ms=>{draw(ms);id=on?requestAnimationFrame(loop):0};
+const ro=new ResizeObserver(()=>{const k=Math.min(1,560/cv.clientWidth);cv.width=cv.clientWidth*k;cv.height=cv.clientHeight*k;gl.viewport(0,0,cv.width,cv.height);draw(performance.now())});ro.observe(cv);
+const io=new IntersectionObserver(([e])=>{on=e.isIntersecting&&!still;if(on&&!id)id=requestAnimationFrame(loop)});io.observe(cv);
+}
+}
+</script>
+</body>
+</html>

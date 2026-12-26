@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Гостиница Снегири</title>
+<meta name="description" content="Маленькая гостиница «Снегири» у озера. Четыре номера, баня, камин. Выбери даты и сразу увидишь цену.">
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500&family=Kurale&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--snow:#e6ebf3;--white:#f8fafd;--ink:#1f2c45;--soft:#54627c;--line:#1f2c4526;--red:#b23a2a;--head:"Kurale",Georgia,serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;background:var(--snow)}
+body{margin:0;background:var(--snow);color:var(--ink);font:18px/1.55 "Commissioner",system-ui,sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit}
+img{display:block}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.pad{padding-inline:max(4.5vw,20px)}
+h1,h2,h3{font-family:var(--head);font-weight:400;margin:0;line-height:1.05}
+h2{font-size:clamp(38px,5vw,84px)}
+.go{background:var(--red);color:#fff;border:0;border-radius:12px;padding:14px 30px;min-height:58px;font-weight:500;transition:background .2s}
+.go:hover{background:var(--ink)}
+
+/* первый экран: дом слева, слова в небе справа */
+.hero{position:relative;height:100svh;min-height:600px;max-height:74vw}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:0 78%;-webkit-mask:linear-gradient(0deg,#0000,#000 14%);mask:linear-gradient(0deg,#0000,#000 14%)}
+.top,.say{position:relative;z-index:1}
+.top{display:flex;justify-content:space-between;align-items:center;padding-block:20px}
+.top b{font:400 34px/1 var(--head)}
+.top nav{display:flex;gap:34px}
+.top a,.top button{background:none;border:0;padding:10px 0;text-decoration:none}
+.top a:hover,.top button:hover{color:var(--red)}
+.say{margin-left:47%;padding-right:4.5vw;padding-top:clamp(20px,7vh,90px)}
+h1{font-size:clamp(56px,7.6vw,140px);line-height:.98}
+.say p{max-width:22em;margin:22px 0 28px;font-size:20px}
+
+/* номера: лента вбок */
+.rooms{padding-top:clamp(60px,7vw,120px)}
+.bar{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:clamp(24px,3vw,48px)}
+.bar div{display:flex;gap:10px}
+.bar button{width:58px;height:58px;border-radius:12px;border:1.5px solid var(--ink);background:none;font-size:24px;line-height:1}
+.bar button:hover{background:var(--ink);color:#fff}
+#strip{display:flex;gap:clamp(14px,1.6vw,28px);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:max(4.5vw,20px);padding:0 max(4.5vw,20px) 14px;scrollbar-width:none}
+#strip::-webkit-scrollbar{display:none}
+#strip figure{margin:0;flex:none;scroll-snap-align:start}
+#strip img{height:clamp(380px,42vw,760px);width:auto;border-radius:12px;object-fit:cover}
+#strip figcaption{display:grid;grid-template-columns:1fr auto;gap:2px 24px;padding-top:18px;width:0;min-width:100%}
+#strip h3{font-size:clamp(26px,2.2vw,38px)}
+#strip span{font:400 clamp(26px,2.2vw,38px)/1.05 var(--head);white-space:nowrap}
+#strip p{margin:4px 0 0;color:var(--soft);max-width:26em}
+#strip figcaption button{align-self:start;justify-self:end;background:none;border:0;border-bottom:1.5px solid;padding:6px 0 2px;color:var(--red);font-weight:500}
+#strip figcaption button:hover{color:var(--ink)}
+
+/* снегирь */
+.bird{position:relative;margin-top:clamp(80px,9vw,160px)}
+.bird img{width:74%;margin-left:auto;height:clamp(440px,52vw,960px);object-fit:cover;object-position:50% 38%;-webkit-mask:linear-gradient(90deg,#0000,#000 22%),linear-gradient(0deg,#0000,#000 18%,#000 88%,#0000);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,#0000,#000 22%),linear-gradient(0deg,#0000,#000 18%,#000 88%,#0000);mask-composite:intersect}
+.bird p{position:absolute;left:4.5vw;top:50%;transform:translateY(-50%);width:33vw;z-index:1;margin:0;font:400 clamp(27px,2.7vw,50px)/1.25 var(--head)}
+
+/* баня, камин, завтрак */
+.warm{display:grid;grid-template-columns:5fr 7fr;gap:clamp(30px,5vw,90px) clamp(20px,5vw,90px);padding-top:clamp(80px,9vw,160px)}
+.warm figure{margin:0}
+.warm img{width:100%;border-radius:12px;object-fit:cover}
+.warm h3{font-size:clamp(30px,3vw,54px);margin-top:22px}
+.warm p{margin:8px 0 0;max-width:25em}
+.warm .a{grid-row:span 2}.warm .a img{aspect-ratio:2/3}
+.warm .b img,.warm .c img{aspect-ratio:3/2}
+.warm .c{width:74%}
+
+/* календарь */
+.stay{padding-block:clamp(90px,10vw,180px) 80px}
+#pick{display:flex;flex-wrap:wrap;gap:10px;margin:clamp(20px,2.4vw,40px) 0}
+#pick button{border:1.5px solid var(--line);background:none;border-radius:12px;padding:11px 20px;min-height:50px}
+#pick button:hover{border-color:var(--ink)}
+#pick .on{background:var(--ink);border-color:var(--ink);color:#fff}
+.sheet{background:var(--white);border-radius:12px;padding:clamp(20px,3vw,52px)}
+#cal{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,90px)}
+.month header{display:flex;justify-content:space-between;align-items:center;height:52px;margin-bottom:10px}
+.month h3{font-size:clamp(28px,2.4vw,42px)}
+.month header button{width:50px;height:50px;border:0;background:none;font-size:24px}
+.month header button:disabled{opacity:.25;cursor:default}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);row-gap:6px}
+.grid i{font-style:normal;font-size:15px;color:var(--soft);text-align:center;padding-bottom:6px}
+.grid button{border:0;background:none;padding:0;height:clamp(58px,5.2vw,88px);display:grid;align-content:center;justify-items:center;gap:3px;font:400 clamp(21px,1.8vw,32px)/1 var(--head)}
+.grid small{font:13px/1 "Commissioner",sans-serif;color:var(--soft)}
+.grid button:not(:disabled):hover{background:var(--snow);border-radius:10px}
+.grid button:disabled{color:#a3adbf;cursor:default}
+.grid .full{text-decoration:line-through}
+.grid .in{background:#f3dcd8!important;border-radius:0!important}
+.grid .a,.grid .z{background:var(--red)!important;color:#fff}
+.grid .a small,.grid .z small{color:#fff}
+.grid .a{border-radius:10px 0 0 10px!important}.grid .z{border-radius:0 10px 10px 0!important}.grid .a.one{border-radius:10px!important}
+#ask{display:grid;grid-template-columns:1.5fr 1fr 1fr auto;gap:30px;align-items:end;margin-top:clamp(24px,3vw,48px);padding-top:clamp(24px,2.6vw,40px);border-top:1px solid var(--line)}
+#sum{margin:0;line-height:1.35}
+#sum b{display:block;font:400 clamp(34px,3.2vw,56px)/1.1 var(--head)}
+#ask label{font-size:15px;color:var(--soft)}
+#ask input{display:block;width:100%;height:58px;margin-top:4px;border:1.5px solid var(--line);border-radius:12px;background:none;color:var(--ink);font-size:18px;padding:0 16px}
+#ask input:focus-visible{outline:0;border-color:var(--red)}
+#done{margin:20px 0 0;color:var(--red)}#done:empty{display:none}
+.foot{display:flex;flex-wrap:wrap;gap:24px 7vw;justify-content:space-between;padding-block:10px 46px}
+.foot p{margin:0}
+.foot small{font-size:15px;color:var(--soft);max-width:26em}
+
+/* чат: карточка посередине */
+#talk{border:0;padding:0;width:min(540px,calc(100% - 24px));max-height:calc(100dvh - 24px);background:var(--white);color:var(--ink);border-radius:12px}
+#talk::backdrop{background:#1f2c4599}
+.box{padding:20px 26px 26px}
+.box header{display:flex;justify-content:space-between;align-items:center;font:400 30px/1 var(--head)}
+.box header button{background:none;border:0;font:34px/1 "Commissioner",sans-serif;width:48px;height:48px;margin-right:-12px}
+#log{height:min(300px,42dvh);overflow-y:auto;display:flex;flex-direction:column;gap:12px;padding:14px 0}
+#log p{margin:0;max-width:84%;padding:11px 16px;border-radius:12px;background:var(--snow);line-height:1.4;white-space:pre-wrap;overflow-wrap:anywhere;align-self:flex-start}
+#log .me{align-self:flex-end;background:var(--ink);color:#fff}
+#log .sys{background:none;padding:0;font-size:15px;color:var(--soft)}
+#form{display:flex;gap:10px}
+#msg{flex:1;height:58px;border:1.5px solid var(--line);border-radius:12px;background:none;padding:0 16px}
+#msg::placeholder{color:var(--soft)}
+
+@media(max-width:800px),(max-aspect-ratio:1/1){
+  .hero{max-height:none;height:min(100svh,1250px)}
+  .hero{background:linear-gradient(#9db9ce,#a9c3d4 45%,var(--snow) 80%)}
+  .hero>img{top:auto;bottom:0;height:68%;object-position:24% 100%;-webkit-mask:linear-gradient(0deg,#0000,#000 14%,#000 72%,#0000);mask:linear-gradient(0deg,#0000,#000 14%,#000 72%,#0000)}
+  .say{margin-left:0;padding-inline:max(4.5vw,20px)}
+  h1{font-size:clamp(54px,13.5vw,130px)}
+}
+@media(max-width:1100px){#ask{grid-template-columns:1fr 1fr}#sum{grid-column:1/-1}#ask .go{grid-column:1/-1;justify-self:start}}
+@media(max-width:800px){
+  body{font-size:17px}
+  .top{padding-block:12px}.top b{font-size:28px}.top a{display:none}
+  .say{padding-top:18px}.say p{font-size:18px;margin:14px 0 20px}
+  #strip img{height:auto;width:78vw;aspect-ratio:4/5!important}
+  .bird p{position:static;transform:none;width:auto;padding:40px 20px 0}
+  .bird img{width:100%;height:105vw;object-position:62% 38%;-webkit-mask:linear-gradient(0deg,#0000,#000 14%,#000 88%,#0000);mask:linear-gradient(0deg,#0000,#000 14%,#000 88%,#0000)}
+  .warm{grid-template-columns:minmax(0,1fr);gap:44px}.warm .a img{aspect-ratio:4/5}.warm .c{width:auto}
+  .stay{padding-inline:0}.stay h2,#pick{padding-inline:20px}
+  .sheet{border-radius:0;padding:20px 12px 30px}
+  #cal{grid-template-columns:minmax(0,1fr)}.month+.month{display:none}
+  .month h3{padding-left:8px}
+  .grid small{font-size:12px}
+  #ask{grid-template-columns:minmax(0,1fr);gap:18px;margin-inline:8px}#ask .go{width:100%}
+  #done{margin-inline:8px}
+}
+@media(min-width:801px){.month .phone{visibility:hidden}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <img src="https://images.unsplash.com/photo-1580212763260-cec90c2f3ff7?auto=format&fit=crop&w=2600&q=84" alt="Красный дом среди снега, солнце отражается в окне" fetchpriority="high">
+  <div class="top pad"><b>Снегири</b><nav><a href="#rooms">Номера</a><a href="#stay">Даты и цены</a><button data-talk>Задать вопрос</button></nav></div>
+  <div class="say">
+    <h1>Зимний дом у озера</h1>
+    <p>Гостиница «Снегири». Четыре номера, баня, камин и снег до горизонта.</p>
+    <button class="go" id="start">Выбрать даты</button>
+  </div>
+</section>
+
+<section class="rooms" id="rooms">
+  <div class="bar pad"><h2>Номера</h2><div><button id="prev" aria-label="Предыдущий номер">←</button><button id="next" aria-label="Следующий номер">→</button></div></div>
+  <div id="strip"></div>
+</section>
+
+<section class="bird">
+  <p>Снегири прилетают к девяти. Мы оставляем семечки у каждого номера: насыпь на подоконник и подожди пару минут.</p>
+  <img src="https://images.unsplash.com/photo-1759400333614-6d27a2666266?auto=format&fit=crop&w=2400&q=84" alt="Снегирь сидит в снегу" loading="lazy">
+</section>
+
+<section class="warm pad">
+  <figure class="a"><img src="https://images.unsplash.com/photo-1660735698223-23a4edefa264?auto=format&fit=crop&w=1200&q=82" alt="Пар над камнями в бане" loading="lazy"><h3>Баня</h3><p>Топим каждый вечер. После парной можно выйти прямо в снег.</p></figure>
+  <figure class="b"><img src="https://images.unsplash.com/photo-1698933787104-3f91cf25909c?auto=format&fit=crop&w=1600&q=82" alt="Камин в деревянной гостиной" loading="lazy"><h3>Камин</h3><p>Дрова сложены рядом, подкладывай сколько хочешь.</p></figure>
+  <figure class="c"><img src="https://images.unsplash.com/photo-1621715472257-26ab4e86327c?auto=format&fit=crop&w=1300&q=82" alt="Завтрак на деревянном подносе" loading="lazy"><h3>Завтрак до полудня</h3><p>Входит в цену. Будильник можно не ставить.</p></figure>
+</section>
+
+<section class="stay pad" id="stay">
+  <h2>Когда приедешь?</h2>
+  <div id="pick"></div>
+  <div class="sheet">
+    <div id="cal"></div>
+    <form id="ask">
+      <p id="sum" aria-live="polite"></p>
+      <label>Имя<input maxlength="40" autocomplete="given-name" required></label>
+      <label>Телефон<input type="tel" maxlength="20" autocomplete="tel" required></label>
+      <button class="go">Забронировать</button>
+    </form>
+    <p id="done" role="status"></p>
+  </div>
+</section>
+
+<footer class="foot pad">
+  <p>Озёрная улица, 1<br>заезд с 14:00, выезд до 12:00<br>+7 999 999-99-99</p>
+  <small>Демо-сайт. Гостиница, цены, свободные даты, адрес и телефон придуманы. Фото: <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a></small>
+</footer>
+
+<dialog id="talk" aria-label="Чат с гостиницей"><div class="box">
+  <header>Задать вопрос<button id="shut" aria-label="Закрыть чат">×</button></header>
+  <div id="log" aria-live="polite"><p>Здравствуйте! Расскажем, как доехать, что взять с собой и какой номер выбрать.</p></div>
+  <form id="form"><input id="msg" aria-label="Сообщение" placeholder="Сообщение" maxlength="1000"><button class="go">Отправить</button></form>
+</div></dialog>
+
+<script>
+{
+const $=s=>document.querySelector(s), U='https://images.unsplash.com/photo-', rub=n=>n.toLocaleString('ru-RU').replace(/\s/g,'\u00a0');
+const rooms=[
+ ['С видом на озеро','1771610947362-ade3a22642f2',9500,'Три окна на лёд и дальний берег. Большая кровать.',3/2],
+ ['У леса','1712628837571-7c42f4c80387',8500,'Стеклянный угол: лежишь под одеялом и смотришь на ёлки.',2/3],
+ ['С террасой','1797675185309-a3276620e1d2',12000,'Самый большой номер, до четырёх гостей. Свой выход на улицу.',3/2],
+ ['Под крышей','1703782498522-f9c2b9c1bc25',6900,'Маленький и тёплый, под скатом крыши. На двоих.',2/3]];
+let room=0;
+$('#strip').innerHTML=rooms.map(([n,p,c,t,r],i)=>`<figure><img src="${U+p}?auto=format&fit=crop&w=${r>1?1500:1000}&q=82" alt="Номер «${n}»" loading="lazy" style="aspect-ratio:${r}"><figcaption><h3>${n}</h3><span>от ${rub(c)} ₽</span><p>${t}</p><button data-i="${i}">Выбрать</button></figcaption></figure>`).join('');
+$('#strip').onclick=e=>{const b=e.target.closest('button');if(b){choose(+b.dataset.i);$('#stay').scrollIntoView()}};
+const slide=d=>{const s=$('#strip'),f=[...s.children],pad=f[0].offsetLeft,at=f.findIndex(x=>x.offsetLeft-pad>=s.scrollLeft-4),end=s.scrollLeft>=s.scrollWidth-s.clientWidth-4;
+  const to=d>0?(end?0:Math.min((at<0?f.length-1:at)+1,f.length-1)):Math.max((at<0?f.length:at)-1,0);s.scrollTo({left:f[to].offsetLeft-pad,behavior:'smooth'})};
+$('#prev').onclick=()=>slide(-1);$('#next').onclick=()=>slide(1);
+$('#start').onclick=()=>$('#stay').scrollIntoView();
+
+/* календарь: дни считаем целыми числами, чтобы не путаться в часовых поясах */
+const D=864e5,num=(y,m,d)=>Date.UTC(y,m,d)/D,date=n=>new Date(n*D),t0=new Date(),today=num(t0.getFullYear(),t0.getMonth(),t0.getDate());
+const say=(n,o)=>date(n).toLocaleDateString('ru-RU',{timeZone:'UTC',...o});
+let shift=0,from=null,to=null;
+/* пример занятых дат: у каждого номера свои */
+const busy=n=>{const k=(n+room*5)%17;return k===4||k===5||k===11};
+/* в пятницу и субботу дороже, в новогодние дни ещё дороже */
+const cost=n=>{const d=date(n),w=d.getUTCDay(),m=d.getUTCMonth(),x=d.getUTCDate(),p=rooms[room][2];return Math.round(p*(m===11&&x>29||m===0&&x<8?1.6:w===5||w===6?1.2:1)/100)*100};
+const free=(a,b)=>{for(let n=a;n<b;n++)if(busy(n))return false;return true};
+const canEnd=n=>from!==null&&to===null&&n>from&&free(from,n);
+function month(k){
+  const d=new Date(Date.UTC(t0.getFullYear(),t0.getMonth()+shift+k,1)),y=d.getUTCFullYear(),m=d.getUTCMonth(),s=num(y,m,1),len=num(y,m+1,1)-s,gap=(d.getUTCDay()+6)%7;
+  const title=d.toLocaleDateString('ru-RU',{month:'long',timeZone:'UTC'})+(y!==t0.getFullYear()?' '+y:'');
+  let h='';for(let i=0;i<len;i++){const n=s+i,past=n<today,b=busy(n),off=past||b&&!canEnd(n);
+    const c=[!past&&b?'full':'',n===from?'a'+(to===null?' one':''):'',n===to?'z':'',to!==null&&n>from&&n<to?'in':''].join(' ').trim();
+    h+=`<button type="button" data-n="${n}" class="${c}" ${off?'disabled':''} ${i?'':`style="grid-column:${gap+1}"`} aria-label="${say(n,{day:'numeric',month:'long'})}${b?', занято':', '+cost(n)+' рублей'}">${i+1}<small>${past?'':b?'занято':rub(cost(n))}</small></button>`}
+  return `<div class="month"><header>${k?'<span></span>':`<button type="button" data-go="-1" aria-label="Раньше" ${shift?'':'disabled'}>←</button>`}<h3>${title[0].toUpperCase()+title.slice(1)}</h3><button type="button" data-go="1" class="${k?'':'phone'}" aria-label="Позже" ${shift>4?'disabled':''}>→</button></header><div class="grid">${['пн','вт','ср','чт','пт','сб','вс'].map(x=>`<i>${x}</i>`).join('')}${h}</div></div>`;
+}
+const nights=n=>n+' '+(n%10===1&&n%100!==11?'ночь':n%10>1&&n%10<5&&(n%100<10||n%100>20)?'ночи':'ночей');
+function draw(){
+  $('#pick').innerHTML=rooms.map(([n],i)=>`<button data-i="${i}" class="${i===room?'on':''}" aria-pressed="${i===room}">${n}</button>`).join('');
+  $('#cal').innerHTML=month(0)+month(1);
+  const o={day:'numeric',month:'long'};
+  if(to!==null){let s=0;for(let n=from;n<to;n++)s+=cost(n);$('#sum').innerHTML=`<b>${rub(s)} ₽</b>${nights(to-from)}, с ${say(from,o)} по ${say(to,o)}`}
+  else $('#sum').innerHTML=from!==null?`<b>${say(from,o)}</b>Теперь выбери день выезда`:'<b>Выбери даты</b>Сначала день приезда, потом день выезда';
+  $('#done').textContent='';
+}
+function choose(i){room=i;if(from!==null&&(busy(from)||to!==null&&!free(from,to)))from=to=null;draw()}
+$('#pick').onclick=e=>{const b=e.target.closest('button');if(b){choose(+b.dataset.i);$('#pick .on').focus({preventScroll:true})}};
+$('#cal').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.go){shift+=+b.dataset.go;draw();return}
+  const n=+b.dataset.n;if(canEnd(n))to=n;else if(!busy(n)){from=n;to=null}
+  draw();$(`#cal [data-n="${n}"]`)?.focus({preventScroll:true})};
+/* сразу показываем пример: ближайшие две свободные ночи */
+for(let n=today+1;n<today+40;n++)if(free(n,n+2)){from=n;to=n+2;break}
+draw();
+$('#ask').onsubmit=e=>{e.preventDefault();$('#done').textContent=to===null?'Выбери в календаре день приезда и день выезда.':'Это демо: бронь пока никуда не отправляется.'};
+
+/* чат: пока без сервера */
+const add=(t,c)=>{const p=document.createElement('p');p.textContent=t;p.className=c;$('#log').append(p);$('#log').scrollTop=1e6};
+document.querySelectorAll('[data-talk]').forEach(b=>b.onclick=()=>{$('#talk').showModal();$('#msg').focus()});
+$('#shut').onclick=()=>$('#talk').close();
+$('#talk').onclick=e=>{if(e.target===e.currentTarget)e.currentTarget.close()};
+let told=false;
+$('#form').onsubmit=e=>{e.preventDefault();const t=$('#msg').value.trim();if(!t)return;add(t,'me');$('#msg').value='';if(!told){told=true;add('Это демо: чат ещё не подключён, сообщение никуда не ушло.','sys')}};
+}
+</script>
+</body>
+</html>

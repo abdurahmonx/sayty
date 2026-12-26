@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Кофейня Ещё чашку</title>
+<meta name="description" content="Горячий кофе с семи утра. Закажи с телефона и забери без очереди.">
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Geologica:wght@400;600&family=Yeseva+One&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#17181a;--red:#c3161b;--text:#fff6ec;--soft:#c9c3bc;--foam:#f0c48c;--head:"Yeseva One",Georgia,serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--text);font:18px/1.5 "Geologica",system-ui,sans-serif;overflow-x:clip}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--foam);outline-offset:3px}
+.pad{padding-inline:max(4.6vw,20px)}
+h1,h2{font-family:var(--head);font-weight:400;margin:0;line-height:1.02}
+.go{background:var(--red);color:#fff;border:0;border-radius:99px;padding:14px 34px;min-height:58px;font-weight:600;transition:background .2s}
+.go:hover{background:#de2a2f}
+
+/* первый экран */
+.hero{--hh:clamp(560px,100svh,60vw);position:relative;height:var(--hh);overflow:hidden}
+.scene{position:absolute;right:0;bottom:0;width:max(100%,calc(var(--hh)*1.778));aspect-ratio:16/9}
+.scene img{width:100%;height:100%;display:block}
+.scene canvas{position:absolute;left:42%;width:52%;bottom:58%;height:62%;pointer-events:none}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#17181ad9,#17181a00 52%);pointer-events:none}
+.top,.say{position:relative;z-index:2}
+.top{display:flex;justify-content:space-between;align-items:center;padding-block:22px}
+.top b{font:400 27px/1 var(--head)}
+.top nav{display:flex;gap:32px}
+.top a{text-decoration:none;padding-block:10px}
+.top a:hover{color:var(--foam)}
+.say{margin-top:clamp(20px,11vh,120px)}
+h1{font-size:clamp(48px,7.4vw,132px)}
+.say p{max-width:21em;margin:24px 0 32px;font-size:20px}
+
+/* меню: наводишь на название, меняется кофе на весь экран */
+.menu{position:relative;min-height:clamp(620px,100svh,68vw);background:#0b0b0c;overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding-block:60px}
+.pics{position:absolute;inset:0 0 0 32%;-webkit-mask:linear-gradient(90deg,#0000,#000 40%);mask:linear-gradient(90deg,#0000,#000 40%)}
+.pics img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.05);transition:opacity .6s,transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.pics .on{opacity:1;transform:none}
+.names{position:relative;z-index:1;list-style:none;margin:0;padding:0}
+.names button{display:block;background:none;border:0;padding:.05em 0;font:400 clamp(44px,7vw,122px)/1.08 var(--head);color:#fff6ec80;text-align:left;text-shadow:0 0 30px #0b0b0c;transition:color .25s}
+.names .on{color:var(--text)}
+.what{position:relative;z-index:1;display:flex;align-items:center;flex-wrap:wrap;gap:14px 30px;margin-top:34px;min-height:58px}
+.what b{font:400 34px/1 var(--head);color:var(--foam);white-space:nowrap}
+.what p{margin:0;max-width:19em;text-shadow:0 0 14px #0b0b0c}
+
+/* заказ: имя пишется маркером, как на стаканчике */
+.order{background:var(--red);padding-block:clamp(60px,7vw,120px) clamp(50px,6vw,100px)}
+.order label{font-size:20px}
+#name{display:block;width:100%;background:none;border:0;border-radius:0;padding:0;margin:0 0 .12em;font:700 clamp(96px,20vw,330px)/1 "Caveat",cursive;color:#fff;outline:0;caret-color:var(--foam)}
+#name::placeholder{color:#ffffff73}
+#name:focus-visible{box-shadow:0 4px #ffffffb3}
+.two{display:grid;grid-template-columns:1.2fr 1fr;gap:30px 7vw;align-items:end}
+#list{display:grid;gap:6px;font:400 clamp(26px,2.7vw,42px)/1.2 var(--head)}
+#list div{display:flex;align-items:center;gap:14px}
+#list span{flex:1}
+#list button{width:46px;height:46px;border:2px solid #ffffff8c;border-radius:50%;background:none;font:400 24px/1 "Geologica",sans-serif;padding:0}
+#list button:hover{background:#fff;color:var(--red)}
+#list i{font-style:normal;min-width:1.1em;text-align:center}
+#list p{margin:0;font:20px/1.5 "Geologica",sans-serif}
+.min{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;font-size:20px;margin-bottom:22px}
+.min button{background:none;border:0;padding:4px 2px;min-height:48px;font:400 36px/1 var(--head);color:#ffffffa6}
+.min button:hover{color:#fff}
+.min .on{color:#fff;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:8px}
+.order .go{background:#17181a;width:100%;font-size:20px;min-height:66px}
+.order .go:hover{background:#000}
+#done{margin:14px 0 0}#done:empty{display:none}
+
+.find{background:var(--red);padding-block:clamp(30px,4vw,60px) 110px}
+.find div{display:flex;flex-wrap:wrap;gap:20px 8vw;justify-content:space-between;align-items:end;border-top:2px solid #ffffff59;padding-top:clamp(34px,4vw,60px)}
+.find h2{font-size:clamp(40px,5vw,84px)}
+.find p{margin:0;font-size:20px}
+.find small{display:block;margin-top:44px;font-size:15px}
+
+/* чат выезжает снизу по центру */
+.chat{position:fixed;z-index:9;left:50%;bottom:0;transform:translateX(-50%)}
+#open{display:block;background:var(--text);color:#17181a;border:0;border-radius:16px 16px 0 0;min-height:48px;padding:6px 26px;font-weight:600;white-space:nowrap}
+#open:hover{background:#fff}
+#box{width:min(520px,100vw);background:var(--text);color:#17181a;border-radius:22px 22px 0 0;box-shadow:0 0 60px #000a}
+#box[hidden],#open[hidden]{display:none}
+#box header{display:flex;justify-content:space-between;align-items:center;padding:10px 10px 0 24px;font:400 24px var(--head)}
+#shut{background:none;border:0;font-size:30px;width:48px;height:48px;line-height:1}
+#log{height:220px;overflow-y:auto;padding:12px 24px;display:flex;flex-direction:column;gap:10px}
+#log p{margin:0;padding:9px 16px;max-width:84%;align-self:flex-start;border-radius:18px;background:#ecdccb;white-space:pre-wrap;overflow-wrap:anywhere}
+#log .me{align-self:flex-end;background:var(--red);color:#fff}
+#log .sys{background:none;color:#5d5650;font-size:15px;padding:0}
+#form{display:flex;gap:8px;padding:10px 16px 16px}
+#msg{flex:1;height:52px;border:2px solid #17181a66;border-radius:99px;padding:0 20px;background:none}
+#msg::placeholder{color:#5d5650}
+#form .go{min-height:52px;padding:0 22px}
+
+@media(max-width:800px),(max-aspect-ratio:1/1){
+  .hero{height:clamp(620px,100svh,1200px)}
+  .scene{--h:clamp(380px,60svh,112vw);width:calc(var(--h)*1.778);right:min(0px,calc(50vw - var(--h)*.533));-webkit-mask:linear-gradient(#0000,#000 26%);mask:linear-gradient(#0000,#000 26%)}
+  .hero::after{display:none}
+  .top{padding-block:14px}
+  .say{margin-top:10px}.say p{margin:14px 0 20px;font-size:18px}
+  h1{font-size:clamp(46px,12.4vw,104px)}
+  .menu{display:block;min-height:0;padding-block:0 60px}
+  .pics{position:relative;inset:auto;height:40svh;min-height:300px;margin-inline:calc(-1*max(4.6vw,20px));-webkit-mask:linear-gradient(#000 70%,#0000);mask:linear-gradient(#000 70%,#0000)}
+  .names button{font-size:clamp(40px,10.4vw,84px);padding:.08em 0}
+  .busy #open{visibility:hidden}
+  .what{margin-top:22px}.what .go{flex:1}
+}
+@media(max-width:800px){
+  .top nav a:not(:last-child){display:none}
+  .two{grid-template-columns:minmax(0,1fr)}
+  .min{gap:6px 11px;font-size:17px}.min button{font-size:31px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="scene">
+    <img src="https://images.unsplash.com/photo-1674482351009-3ccf577ebb75?auto=format&fit=crop&w=2600&q=82" alt="Капучино с сердечком на пенке в красной чашке" fetchpriority="high">
+    <canvas id="steam" aria-hidden="true"></canvas>
+  </div>
+  <div class="top pad"><b>Ещё чашку</b><nav><a href="#menu">Кофе</a><a href="#find">Адрес</a><a href="#order">Заказ <span id="n"></span></a></nav></div>
+  <div class="say pad">
+    <h1>Пей, пока<br>горячий</h1>
+    <p>Варим с семи утра. Закажи с телефона и забери без очереди.</p>
+    <button class="go" id="start">Выбрать кофе</button>
+  </div>
+</section>
+
+<section class="menu pad" id="menu" aria-label="Кофе">
+  <div class="pics" id="pics"></div>
+  <ul class="names" id="names"></ul>
+  <div class="what"><b id="price"></b><p id="about"></p><button class="go" id="take">Беру</button></div>
+</section>
+
+<section class="order pad" id="order">
+  <form id="out">
+    <label for="name">Кому кофе?</label>
+    <input id="name" placeholder="имя" maxlength="14" autocomplete="given-name" autocapitalize="words" required>
+    <div class="two">
+      <div id="list"></div>
+      <div>
+        <div class="min" id="min"></div>
+        <button class="go" id="buy"></button>
+        <p id="done" role="status"></p>
+      </div>
+    </div>
+  </form>
+</section>
+
+<footer class="find pad" id="find">
+  <div><h2>Заходи греться</h2><p>Вокзальная улица, 3<br>каждый день с 7:00 до 22:00<br>+7 999 999-99-99</p></div>
+  <small>Демо-сайт. Кофейня, цены, адрес и телефон придуманы. Фото: <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a></small>
+</footer>
+
+<div class="chat">
+  <button id="open">Написать баристе</button>
+  <section id="box" role="dialog" aria-label="Чат с баристой" hidden>
+    <header>Бариста<button id="shut" aria-label="Закрыть чат">×</button></header>
+    <div id="log" aria-live="polite"><p>Привет! Не знаешь, что взять? Расскажи, какой кофе любишь.</p></div>
+    <form id="form"><input id="msg" aria-label="Сообщение" placeholder="Сообщение" maxlength="1000"><button class="go">Отправить</button></form>
+  </section>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const go=s=>$(s).scrollIntoView();
+const rub=n=>n.toLocaleString('ru-RU')+' ₽';
+const drinks=[
+ ['Капучино',260,'250 мл. Густая пенка и рисунок, который жалко пить.','1498603711404-95397d488706','60% 50%'],
+ ['Эспрессо',160,'30 мл. Крепкий и густой, на два глотка.','1776548736734-0654a4d8b7ec','50% 40%'],
+ ['Американо',190,'250 мл. Чёрный, горячий, без лишнего.','1634976243773-733877dc6121','50% 50%'],
+ ['Флэт уайт',290,'200 мл. Двойной эспрессо и немного молока.','1770494347735-4a6b50086124','60% 50%'],
+ ['Айс-латте',310,'350 мл. Много льда, молоко льём сверху.','1620360289100-030b032e5a27','50% 78%']];
+let cur=0,wait=10;const cart=drinks.map(()=>0);
+
+$('#pics').innerHTML=drinks.map(([n,,,s,p])=>`<img style="object-position:${p}" src="https://images.unsplash.com/photo-${s}?auto=format&fit=crop&w=1800&q=80" alt="${n}">`).join('');
+$('#names').innerHTML=drinks.map(([n],i)=>`<li><button data-i="${i}">${n}</button></li>`).join('');
+function show(i){
+  cur=i;const [,p,a]=drinks[i];
+  document.querySelectorAll('#pics img').forEach((e,k)=>e.classList.toggle('on',k===i));
+  document.querySelectorAll('#names button').forEach((e,k)=>{e.classList.toggle('on',k===i);e.setAttribute('aria-pressed',k===i)});
+  $('#price').textContent=rub(p);$('#about').textContent=a;label();
+}
+const label=()=>$('#take').textContent=cart[cur]?`Беру ещё, уже ${cart[cur]}`:'Беру';
+function draw(){
+  const n=cart.reduce((a,b)=>a+b,0),sum=cart.reduce((a,c,i)=>a+c*drinks[i][1],0);
+  $('#n').textContent=n||'';label();
+  $('#list').innerHTML=cart.map((c,i)=>c?`<div><span>${drinks[i][0]}</span><button type="button" data-i="${i}" data-d="-1" aria-label="Меньше: ${drinks[i][0]}">−</button><i>${c}</i><button type="button" data-i="${i}" data-d="1" aria-label="Больше: ${drinks[i][0]}">+</button></div>`:'').join('')||'<p>Кофе ещё не выбран.</p>';
+  $('#min').innerHTML='Заберу через '+[5,10,20,40].map(m=>`<button type="button" data-m="${m}" aria-pressed="${m===wait}" class="${m===wait?'on':''}">${m}</button>`).join('')+' минут';
+  $('#buy').textContent=n?'Заказать за '+rub(sum):'Выбрать кофе';$('#buy').type=n?'submit':'button';
+  $('#done').textContent='';
+}
+show(0);draw();
+$('#names').onclick=e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i)};
+$('#names').onpointerover=e=>{const b=e.target.closest('button');if(b&&e.pointerType==='mouse')show(+b.dataset.i)};
+$('#take').onclick=()=>{cart[cur]++;draw()};
+$('#list').onclick=e=>{const b=e.target.closest('button');if(!b)return;const {i,d}=b.dataset;cart[i]+=+d;draw();$(`#list [data-i="${i}"][data-d="${d}"]`)?.focus()};
+$('#min').onclick=e=>{const b=e.target.closest('button');if(b){wait=+b.dataset.m;draw();$('#min .on').focus()}};
+$('#buy').onclick=()=>{if($('#buy').type==='button')go('#menu')};
+$('#out').onsubmit=e=>{e.preventDefault();if(cart.some(Boolean))$('#done').textContent='Это демо: заказ пока никуда не отправляется.'};
+$('#start').onclick=()=>go('#menu');
+
+/* чат: пока без сервера */
+const say=(t,c)=>{const p=document.createElement('p');p.textContent=t;p.className=c;$('#log').append(p);$('#log').scrollTop=1e6};
+const chat=on=>{$('#box').hidden=!on;$('#open').hidden=on;$(on?'#msg':'#open').focus()};
+$('#open').onclick=()=>chat(true);$('#shut').onclick=()=>chat(false);
+$('#box').onkeydown=e=>{if(e.key==='Escape')chat(false)};
+/* на телефоне чат не закрывает кнопки заказа */
+const seen=new Set(),eye=new IntersectionObserver(es=>{es.forEach(e=>seen[e.isIntersecting?'add':'delete'](e.target));document.body.classList.toggle('busy',seen.size>0)});
+eye.observe($('#take'));eye.observe($('#buy'));
+let told=false;
+$('#form').onsubmit=e=>{e.preventDefault();const t=$('#msg').value.trim();if(!t)return;say(t,'me');$('#msg').value='';if(!told){told=true;say('Это демо: чат ещё не подключён, сообщение никуда не ушло.','sys')}};
+
+/* пар: шум, который сам себя закручивает и уходит вверх */
+const cv=$('#steam'),gl=cv.getContext('webgl',{alpha:true,premultipliedAlpha:true});
+if(gl){
+const fs=`precision highp float;uniform vec2 r;uniform float t;
+float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*f*(f*(f*6.-15.)+10.);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+float fb(vec2 p){float a=.5,s=0.;for(int i=0;i<4;i++){s+=a*n(p);p=mat2(1.6,1.2,-1.2,1.6)*p+7.3;a*=.42;}return s;}
+void main(){
+ vec2 u=gl_FragCoord.xy/r;float y=u.y;
+ float x=(u.x-.5)*r.x/r.y;
+ x+=(n(vec2(y*2.2-t*.22,t*.07))-.5)*.34*y;
+ vec2 p=vec2(x*4.4/(.7+y*.8),y*1.7-t*.17);
+ vec2 q=vec2(fb(p+vec2(0.,-t*.05)),fb(p+vec2(5.2,1.3)));
+ float d=fb(p*1.1+q*1.05+vec2(0.,-t*.08));
+ float wisps=smoothstep(.35,.8,d);wisps*=.55+.9*smoothstep(.3,.7,n(p*.9+vec2(3.,-t*.06)));
+ float w=.17+.22*y;
+ float m=exp(-x*x/(w*w))*smoothstep(.02,.4,y)*pow(1.-y,1.1);
+ m*=smoothstep(0.,.12,u.x)*smoothstep(1.,.88,u.x);
+ float a=.62*(1.-exp(-wisps*m*4.2));
+ gl_FragColor=vec4(vec3(1.,.965,.92)*a,a);}`;
+const sh=(k,s)=>{const o=gl.createShader(k);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(o));return o};
+const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,'attribute vec2 a;void main(){gl_Position=vec4(a,0,1);}'));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);gl.useProgram(pr);
+gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.bindAttribLocation(pr,0,'a');gl.vertexAttribPointer(gl.getAttribLocation(pr,'a'),2,gl.FLOAT,false,0,0);
+const ur=gl.getUniformLocation(pr,'r'),ut=gl.getUniformLocation(pr,'t');
+const draw=ms=>{gl.uniform2f(ur,cv.width,cv.height);gl.uniform1f(ut,ms/1000+20);gl.drawArrays(gl.TRIANGLES,0,3)};
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let on=false,id=0;
+const loop=ms=>{draw(ms);id=on?requestAnimationFrame(loop):0};
+const ro=new ResizeObserver(()=>{const k=Math.min(1,560/cv.clientWidth);cv.width=cv.clientWidth*k;cv.height=cv.clientHeight*k;gl.viewport(0,0,cv.width,cv.height);draw(performance.now())});ro.observe(cv);
+const io=new IntersectionObserver(([e])=>{on=e.isIntersecting&&!still;if(on&&!id)id=requestAnimationFrame(loop)});io.observe(cv);
+}
+}
+</script>
+</body>
+</html>
