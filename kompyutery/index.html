@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Железо. Собери свой компьютер</title>
 <meta name="description" content="Магазин «Железо». Выбери детали, сразу увидишь цену и сколько кадров будет в играх. Соберём, проверим и привезём.">
-<link rel="preconnect" href="https://images.unsplash.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@600;800&family=Sofia+Sans:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -197,7 +196,7 @@ h1{font-size:clamp(76px,10.4vw,200px);line-height:.82}
 
 <script>
 {
-const $=s=>document.querySelector(s), U='https://images.unsplash.com/photo-', rub=n=>n.toLocaleString('ru-RU').replace(/\s/g,'\u00a0')+'\u00a0₽';
+const $=s=>document.querySelector(s), U='foto/', rub=n=>n.toLocaleString('ru-RU').replace(/\s/g,'\u00a0')+'\u00a0₽';
 /* детали: название, что даёт, цена и свойства для проверки совместимости */
 const parts={
  gpu:{n:'Видеокарта',p:'1624701928517-44c8ac49d93c',o:[
@@ -233,9 +232,9 @@ const at=k=>parts[k].o[sel[keys.indexOf(k)]];
 
 /* фото каждой детали */
 const pics=[...keys.filter(k=>k!=='box').map(k=>[k,parts[k].p,parts[k].n]),...parts.box.o.map((o,i)=>['box'+i,o[3].p,o[0]+' корпус'])];
-$('#shot').innerHTML=pics.map(([k,p,a])=>`<img data-k="${k}" src="${U+p}?auto=format&fit=crop&w=1300&q=80" alt="${a}">`).join('');
+$('#shot').innerHTML=pics.map(([k,p,a])=>`<img data-k="${k}" src="${U+p}.jpg" alt="${a}">`).join('');
 $('#why').innerHTML=goals.map(([n],i)=>`<button data-i="${i}">${n}</button>`).join('');
-$('#parts').innerHTML=keys.map(k=>`<fieldset class="part" data-k="${k}"><legend>${parts[k].n}</legend><img class="own" src="${U+(parts[k].p||parts.box.o[0][3].p)}?auto=format&fit=crop&w=900&q=78" alt="" loading="lazy">${parts[k].o.map(([n,t],i)=>`<label><input type="radio" name="${k}" value="${i}"><b>${n}</b><span>${t}</span><i></i></label>`).join('')}</fieldset>`).join('');
+$('#parts').innerHTML=keys.map(k=>`<fieldset class="part" data-k="${k}"><legend>${parts[k].n}</legend><img class="own" src="${U+(parts[k].p||parts.box.o[0][3].p)}.jpg" alt="" loading="lazy">${parts[k].o.map(([n,t],i)=>`<label><input type="radio" name="${k}" value="${i}"><b>${n}</b><span>${t}</span><i></i></label>`).join('')}</fieldset>`).join('');
 
 const heat=()=>at('gpu')[3].w+at('cpu')[3].w;
 function show(){const id=eye==='box'?'box'+sel[5]:eye;document.querySelectorAll('#shot img').forEach(i=>i.classList.toggle('on',i.dataset.k===id))}
@@ -254,7 +253,7 @@ function draw(){
     r.checked=i===sel[n];r.disabled=off;
     r.parentNode.lastElementChild.textContent=i===sel[n]?rub(o[2]):(d>0?'+\u00a0':'−\u00a0')+rub(Math.abs(d));
     if(k==='fan'&&!i)r.nextElementSibling.nextElementSibling.textContent=off?'Не справится с этой сборкой':o[1]}));
-  $('.part[data-k=box] .own').src=U+at('box')[3].p+'?auto=format&fit=crop&w=900&q=78';
+  $('.part[data-k=box] .own').src=U+at('box')[3].p+'.jpg';
   $('#list').innerHTML=[...keys.map(k=>[at(k)[0],parts[k].n,at(k)[2]]),[board[0],'Подобрали под процессор',board[1]],[psu[0],'Подобрали с запасом',psu[1]],['Сборка и проверка','Входит в цену',0]].map(([a,b,p])=>`<dt><small>${b}</small>${a}</dt><dd>${p?rub(p):'0\u00a0₽'}</dd>`).join('')+`<dt class="all">Итого</dt><dd class="all">${rub(sum)}</dd>`;
   document.querySelectorAll('#why button').forEach((b,i)=>{const on=goals[i][1].every((v,k)=>v===sel[k]);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
   $('#done').textContent='';show();

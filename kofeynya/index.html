@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Кофейня Ещё чашку</title>
 <meta name="description" content="Горячий кофе с семи утра. Закажи с телефона и забери без очереди.">
-<link rel="preconnect" href="https://images.unsplash.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Geologica:wght@400;600&family=Yeseva+One&display=swap" rel="stylesheet">
 <style>
@@ -179,7 +178,7 @@ const drinks=[
  ['Айс-латте',310,'350 мл. Много льда, молоко льём сверху.','1620360289100-030b032e5a27','50% 78%']];
 let cur=0,wait=10;const cart=drinks.map(()=>0);
 
-$('#pics').innerHTML=drinks.map(([n,,,s,p])=>`<img style="object-position:${p}" src="https://images.unsplash.com/photo-${s}?auto=format&fit=crop&w=1800&q=80" alt="${n}">`).join('');
+$('#pics').innerHTML=drinks.map(([n,,,s,p])=>`<img style="object-position:${p}" src="foto/${s}.jpg" alt="${n}">`).join('');
 $('#names').innerHTML=drinks.map(([n],i)=>`<li><button data-i="${i}">${n}</button></li>`).join('');
 function show(i){
   cur=i;const [,p,a]=drinks[i];

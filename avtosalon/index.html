@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Автосалон Полный бак</title>
 <meta name="description" content="Машины с пробегом: каталог, расчёт платежа и запись на тест-драйв прямо на сайте.">
-<link rel="preconnect" href="https://images.unsplash.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Unbounded:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
@@ -148,7 +147,7 @@ const month=(price,first,years)=>{const s=price*(1-first/100),n=years*12;return 
 const days=[...Array(7)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()+i+1);return d});
 const opts=(id,list,v)=>{$(id).innerHTML=list.map(([k,x])=>`<option value="${k}">${x}</option>`).join('');$(id).value=v};
 
-$('#cars').innerHTML=cars.map(([n,y,km,p,src,pos],i)=>`<article class="car pad"><img loading="lazy" style="object-position:${pos}" src="https://images.unsplash.com/photo-${src}?auto=format&fit=crop&w=2200&q=80" alt="${n}"><h2>${n}</h2><dl><div><dt>Год</dt><dd>${y}</dd></div><div><dt>Пробег</dt><dd>${km.toLocaleString('ru-RU')} км</dd></div><div><dt>Цена</dt><dd>${rub(p)}</dd></div><button class="go" data-c="${i}">Хочу эту</button></dl></article>`).join('');
+$('#cars').innerHTML=cars.map(([n,y,km,p,src,pos],i)=>`<article class="car pad"><img loading="lazy" style="object-position:${pos}" src="foto/${src}.jpg" alt="${n}"><h2>${n}</h2><dl><div><dt>Год</dt><dd>${y}</dd></div><div><dt>Пробег</dt><dd>${km.toLocaleString('ru-RU')} км</dd></div><div><dt>Цена</dt><dd>${rub(p)}</dd></div><button class="go" data-c="${i}">Хочу эту</button></dl></article>`).join('');
 
 opts('#c',cars.map((c,i)=>[i,c[0]]),0);
 opts('#t',[1,2,3,4,5,6,7].map(n=>[n,n+(n===1?' год':n<5?' года':' лет')]),5);

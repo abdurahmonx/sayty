@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Long Winter, магазин пальто</title>
 <meta name="description" content="Пальто, тренчи и трикотаж. Привозим домой на примерку.">
-<link rel="preconnect" href="https://images.unsplash.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500&family=Oranienbaum&display=swap" rel="stylesheet">
 <style>
@@ -171,7 +170,7 @@ dialog::backdrop{background:#23211d8c}
 {
 const $=s=>document.querySelector(s);
 const rub=n=>n.toLocaleString('ru-RU')+' ₽';
-const img=(s,w)=>`https://images.unsplash.com/photo-${s}?auto=format&fit=crop&w=${w}&q=80`;
+const img=(s,w)=>`foto/${s}.jpg`;
 const W=['XS','S','M','L'],M=['46','48','50','52','54'];
 const items=[
  ['Тренч с поясом','Плотный хлопок, тёмные пуговицы, длина ниже колена.',48900,W,'1617391258031-f8d80b22fb35','62% 50%'],

@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ресторан Очаг</title>
 <meta name="description" content="Ресторан «Очаг». Мясо, рыба, хлеб и десерты из дровяной печи. Посмотри зал и выбери, где сядешь.">
-<link rel="preconnect" href="https://images.unsplash.com" crossorigin>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500&family=Forum&display=swap" rel="stylesheet">
 <style>
@@ -228,7 +227,7 @@ option{background:#171c1f;color:var(--text);font:20px "Alegreya Sans",sans-serif
 
 <script>
 {
-const $=s=>document.querySelector(s), U='https://images.unsplash.com/photo-';
+const $=s=>document.querySelector(s), U='foto/';
 
 /* места */
 const seats=[
@@ -236,7 +235,7 @@ const seats=[
  ['у окна','1767785445925-098583eeadea','За стеклом сад и фонарики.','50% 50%'],
  ['в углу','1797677271219-ddfd6fe66eb3','Мягкий диван и лампа. Самое тихое место.','50% 50%'],
  ['за баром','1657593091045-3927d4967afe','Книги до потолка и бармен, который помнит гостей.','40% 50%']];
-$('#seats').innerHTML=seats.map(([n,p,t,o],i)=>`<button data-i="${i}"><img src="${U+p}?auto=format&fit=crop&w=1500&q=80" alt="" loading="lazy" style="object-position:${o}"><span><b>${n[0].toUpperCase()+n.slice(1)}</b><small>${t}</small></span></button>`).join('');
+$('#seats').innerHTML=seats.map(([n,p,t,o],i)=>`<button data-i="${i}"><img src="${U+p}.jpg" alt="" loading="lazy" style="object-position:${o}"><span><b>${n[0].toUpperCase()+n.slice(1)}</b><small>${t}</small></span></button>`).join('');
 $('#seat').innerHTML=seats.map(([n],i)=>`<option value="${i}">${n}`).join('');
 const sit=i=>{document.querySelectorAll('#seats button').forEach((b,k)=>{b.classList.toggle('on',k===i);b.setAttribute('aria-pressed',k===i)});$('#seat').value=i;$('#done').textContent=''};
 sit(0);

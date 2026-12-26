@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Гостиница Снегири</title>
 <meta name="description" content="Маленькая гостиница «Снегири» у озера. Четыре номера, баня, камин. Выбери даты и сразу увидишь цену.">
-<link rel="preconnect" href="https://images.unsplash.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500&family=Kurale&display=swap" rel="stylesheet">
 <style>
@@ -201,14 +200,14 @@ h1{font-size:clamp(56px,7.6vw,140px);line-height:.98}
 
 <script>
 {
-const $=s=>document.querySelector(s), U='https://images.unsplash.com/photo-', rub=n=>n.toLocaleString('ru-RU').replace(/\s/g,'\u00a0');
+const $=s=>document.querySelector(s), U='foto/', rub=n=>n.toLocaleString('ru-RU').replace(/\s/g,'\u00a0');
 const rooms=[
  ['С видом на озеро','1771610947362-ade3a22642f2',9500,'Три окна на лёд и дальний берег. Большая кровать.',3/2],
  ['У леса','1712628837571-7c42f4c80387',8500,'Стеклянный угол: лежишь под одеялом и смотришь на ёлки.',2/3],
  ['С террасой','1797675185309-a3276620e1d2',12000,'Самый большой номер, до четырёх гостей. Свой выход на улицу.',3/2],
  ['Под крышей','1703782498522-f9c2b9c1bc25',6900,'Маленький и тёплый, под скатом крыши. На двоих.',2/3]];
 let room=0;
-$('#strip').innerHTML=rooms.map(([n,p,c,t,r],i)=>`<figure><img src="${U+p}?auto=format&fit=crop&w=${r>1?1500:1000}&q=82" alt="Номер «${n}»" loading="lazy" style="aspect-ratio:${r}"><figcaption><h3>${n}</h3><span>от ${rub(c)} ₽</span><p>${t}</p><button data-i="${i}">Выбрать</button></figcaption></figure>`).join('');
+$('#strip').innerHTML=rooms.map(([n,p,c,t,r],i)=>`<figure><img src="${U+p}.jpg" alt="Номер «${n}»" loading="lazy" style="aspect-ratio:${r}"><figcaption><h3>${n}</h3><span>от ${rub(c)} ₽</span><p>${t}</p><button data-i="${i}">Выбрать</button></figcaption></figure>`).join('');
 $('#strip').onclick=e=>{const b=e.target.closest('button');if(b){choose(+b.dataset.i);$('#stay').scrollIntoView()}};
 const slide=d=>{const s=$('#strip'),f=[...s.children],pad=f[0].offsetLeft,at=f.findIndex(x=>x.offsetLeft-pad>=s.scrollLeft-4),end=s.scrollLeft>=s.scrollWidth-s.clientWidth-4;
   const to=d>0?(end?0:Math.min((at<0?f.length-1:at)+1,f.length-1)):Math.max((at<0?f.length:at)-1,0);s.scrollTo({left:f[to].offsetLeft-pad,behavior:'smooth'})};
